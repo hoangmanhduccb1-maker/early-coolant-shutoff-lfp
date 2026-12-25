@@ -12,8 +12,8 @@ measured on this cell.
 
 | Quantity                                                                                 | Value                                                  |
 | ---------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Coolant that gives the same plating margin, shut-off against continuous pumping at 25 °C | 5.3 °C colder (68 parameter sets: 4.4 to 7.0)          |
-| Lowest inlet temperature at which 3C is within the manufacturer's limit                  | 18.5 °C with shut-off, 23.9 °C continuous              |
+| Coolant that gives the same plating margin, shut-off against continuous pumping at 25 °C | 5.4 °C colder (68 parameter sets: 4.3 to 7.2)          |
+| Lowest inlet temperature at which the calculated anode potential at 3C is not below its value at the manufacturer's limit (comparison of schedules, not an operating recommendation)                  | 18.1 °C with shut-off, 23.7 °C continuous              |
 | Plating margin with coolant at 10 °C, 3-D model                                          | 61.9 mV with shut-off, 46.7 mV continuous              |
 | Ageing at equal margin, 25 °C basis                                                      | 10 % lower or 4 % lower, depending on the ageing model |
 
@@ -52,8 +52,14 @@ same results are in `data/` as CSV.
 - `openfoam/`: mesh and case generator, flow run and the independent monolithic thermal solver for the 3-D cold plate;
 `fine_mesh/` holds the generator of the mesh with 1.26 million cells. Written for OpenFOAM v2512.
 - `results_3d/`: heat source schedules, temperatures and channel flows of the 3-D runs.
-- `data/`: results as CSV.
-- `figures/`: figures of the manuscript. The plotting scripts are not included.
+- `results_3d/additional/`: 3-D runs with shut-off after 140 s (`t140_`) and without pumping (`t0_`), file name with the inlet
+  temperature; `additional_runs.csv` lists the maximum temperature and the margin.
+- `validation/`: thermal model against the measurements of Kleiner et al., Energies 13 (2020) 62. `python validation/validate_kleiner.py`
+  prints the errors. `measured_kleiner2020.csv` was read from Fig. 8 of that open access paper (CC BY).
+- `data/`: results as CSV. `equivalent_coolant_temperature_direct.csv` holds the values used in the paper, from direct root solving;
+  `equivalent_coolant_temperature.csv` holds the older values interpolated on a 5 °C grid, with the ageing ratios.
+- `model/additional_3d/`: 3-D runs with other shut-off times and the two-way coupling (`coupled_3d.py`), margin from a 3-D result (`margin_from_3d.py`).
+- `figures/`: figures of the manuscript. `figval.png` is the comparison with measurements, `fig2.png` is Figure A1. The plotting scripts are not included.
 
 
 | Script in `model/`                                  | Used for                                                                         |
