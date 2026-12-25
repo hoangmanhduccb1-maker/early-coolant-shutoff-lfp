@@ -1,6 +1,6 @@
-# tested with Python 3.13, numpy 2.5.3, scipy 1.18.1, pybamm 26.11.0.1, CoolProp 8.1.0, pyamg 5.4.1
-numpy
-scipy
-pybamm
-CoolProp
-pyamg
+# tested with Python 3.13
+numpy==2.5.3
+scipy==1.18.1
+pybamm==26.11.0.1
+CoolProp==8.1.0
+pyamg==5.4.1
