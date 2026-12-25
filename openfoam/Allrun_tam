@@ -1,0 +1,6 @@
+#!/bin/sh
+# sh Allrun_tam <caseDir> : tao luoi 4 vung roi giai dong chay trong ca tam lanh
+cd "$1" || exit 1
+[ -n "$WM_PROJECT_DIR" ] || export WM_PROJECT_DIR=/usr/share/openfoam FOAM_ETC=/usr/share/openfoam/etc
+{ blockMesh && topoSet && subsetMesh -overwrite giu -patch outer && splitMeshRegions -cellZonesOnly -overwrite && topoSet -region cell && topoSet -region water && createPatch -region water -overwrite; } > log.mesh 2>&1 || { tail -30 log.mesh; exit 1; }
+chtMultiRegionSimpleFoam > log.flow 2>&1; tail -3 log.flow

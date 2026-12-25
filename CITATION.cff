@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Early coolant shut-off in fast charging of cold-plate-cooled LFP cells: model code and results"
+type: software
+authors:
+  - family-names: Hoang
+    given-names: Manh Duc
+license: MIT
+version: 1.0.0
+date-released: 2026-12-24
