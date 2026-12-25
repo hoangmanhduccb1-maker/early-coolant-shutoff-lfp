@@ -1,4 +1,5 @@
 """Equivalent coolant temperature of early shut-off, solved directly (Brent, 0.005 C) for the reference and the 68 sets."""
+import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from eqsolve import *
 import pickle,sys,multiprocessing as mp
 if __name__=='__main__':

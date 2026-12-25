@@ -73,6 +73,8 @@ same results are in `data/` as CSV.
 | `moc_hang.py`                                       | margin relative to the manufacturer's limit                                      |
 | `sac_bang2.py`                                      | charging at the manufacturer's current limits                                    |
 | `luat_moi.py`                                       | latest shut-off time                                                             |
+| `stop140.py` | cost of shut-off after 180 s instead of 140 s for the 68 sets |
+| `why_26650.py` | why the constant of the 26650 cell is negative |
 | `lao_lanh.py`, `lao_mu.py`, `lao_song.py`           | tests of the ageing model                                                        |
 | `ba_chieu_neo.py`, `ba_chieu_mep.py`, `kiem_3d.py`  | coupling to the 3-D runs, mesh, time step and edge loss checks                   |
 
